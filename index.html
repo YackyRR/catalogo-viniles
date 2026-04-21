@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Graficortes</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#2B9D8F',
+                        brandDark: '#238276'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans text-gray-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center items-center h-20 relative">
+                <a href="#" class="flex items-center gap-3">
+                    <img src="images/gc_logo.png" alt="GC Logo" class="h-14 w-auto object-contain" />
+                    <img src="images/gc_isotipo.png" alt="Graficortes" class="h-7 w-auto object-contain hidden sm:block" />
+                </a>
+                <div class="absolute right-0 flex items-center gap-4">
+                    <a href="#contacto" class="hidden sm:flex text-gray-500 hover:text-brand transition-colors font-medium">Contacto</a>
+                    <button class="md:hidden text-gray-500 hover:text-brand transition-colors p-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-brand text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+            <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl mb-4">
+                Catálogo de Viniles
+            </h1>
+            <p class="max-w-2xl mx-auto text-xl text-teal-50">
+                Explora nuestra selección de acabados profesionales para espacios corporativos y comerciales.
+            </p>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <div class="flex justify-center flex-wrap gap-3 mb-12">          
+            <button onclick="filtrar('puertas')" id="btn-puertas" class="filtro-btn px-6 py-2 rounded-full font-medium transition-colors border border-brand text-brand hover:bg-brand hover:text-white">
+                Puertas
+            </button>
+            <button onclick="filtrar('ventanas')" id="btn-ventanas" class="filtro-btn px-6 py-2 rounded-full font-medium transition-colors border border-brand text-brand hover:bg-brand hover:text-white">
+                Ventanas
+            </button>
+            <button onclick="filtrar('oficinas')" id="btn-oficinas" class="filtro-btn px-6 py-2 rounded-full font-medium transition-colors border border-brand text-brand hover:bg-brand hover:text-white">
+                Oficinas
+            </button>
+            <button onclick="filtrar('cocinas')" id="btn-cocinas" class="filtro-btn px-6 py-2 rounded-full font-medium transition-colors border border-brand text-brand hover:bg-brand hover:text-white">
+                Cocinas
+            </button>
+            <button onclick="filtrar('duchas')" id="btn-duchas" class="filtro-btn px-6 py-2 rounded-full font-medium transition-colors border border-brand text-brand hover:bg-brand hover:text-white">
+                Duchas
+            </button>
+            <button onclick="filtrar('mamparas')" id="btn-mamparas" class="filtro-btn px-6 py-2 rounded-full font-medium transition-colors border border-brand text-brand hover:bg-brand hover:text-white">
+                Mamparas
+            </button>
+        </div>
+
+        <div id="catalogo-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
+            </div>
+    </main>
+
+    <footer id="contacto" class="bg-gray-900 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4 bg-white p-2 rounded-lg inline-flex">
+                        <img src="images/gc_logo.png" alt="GC" class="h-8" />
+                        <img src="images/gc_isotipo.png" alt="Graficortes" class="h-5" />
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Especialistas en cortes y soluciones gráficas de alta calidad para todos tus proyectos corporativos y decorativos.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contacto</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B9D8F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <span>+51 985 963 100</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B9D8F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <span>graficortes.peru@gmail.com</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B9D8F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Av. México 446 - La Victoria</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Horario de Atención</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Lunes a Viernes: 8:30 AM - 6:00 PM</li>
+                        <li>Sábados: 8:30 AM - 3:00 PM</li>
+                        <li>Domingos: Cerrado</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-500">
+                © 2024 Graficortes. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. LISTA DE PRODUCTOS CON SU CATEGORÍA
+        const productos = [
+            { imagen: "images/puerta_1.png", titulo: "Vinil Geom. c-1", categoria: "puertas" },
+            { imagen: "images/puerta_2.png", titulo: "Vinil Floral r-1", categoria: "puertas" },
+            { imagen: "images/puerta_3.png", titulo: "Vinil Geom. c-2", categoria: "puertas" },
+            { imagen: "images/puerta_4.png", titulo: "Vinil Geom. c-3", categoria: "puertas" },
+            { imagen: "images/puerta_5.png", titulo: "Vinil Floral r-2", categoria: "puertas" },
+            { imagen: "images/puerta_6.png", titulo: "Vinil Ondas 1", categoria: "puertas" },
+            { imagen: "images/puerta_7.png", titulo: "Vinil Ondas 2", categoria: "puertas" },
+            { imagen: "images/puerta_8.png", titulo: "Vinil Floral r-3", categoria: "puertas" },
+            { imagen: "images/puerta_9.png", titulo: "Vinil Floral r-4", categoria: "puertas" },
+            { imagen: "images/puerta_10.png", titulo: "Vinil Geom. c-4", categoria: "puertas" },
+            { imagen: "images/puerta_11.png", titulo: "Vinil Floral r-5", categoria: "puertas" },
+            { imagen: "images/puerta_12.png", titulo: "Vinil Floral r-6", categoria: "puertas" },
+            { imagen: "images/puerta_13.png", titulo: "Vinil Ramas v-1", categoria: "puertas" },
+            { imagen: "images/puerta_14.png", titulo: "Vinil Ada", categoria: "puertas" },
+            { imagen: "images/puerta_15.png", titulo: "Vinil Hojas d-1", categoria: "puertas" },
+            { imagen: "images/puerta_16.png", titulo: "Vinil Geom. con Ramas", categoria: "puertas" },
+            { imagen: "images/puerta_17.png", titulo: "Vinil Geom. c-5", categoria: "puertas" },
+            { imagen: "images/puerta_18.png", titulo: "Vinil Floral r-7", categoria: "puertas" },
+            { imagen: "images/puerta_19.png", titulo: "Vinil Hojas d-2", categoria: "puertas" },
+            { imagen: "images/puerta_20.png", titulo: "Vinil Geom. c-6", categoria: "puertas" },
+            { imagen: "images/puerta_21.png", titulo: "Vinil Geom. con Hojas", categoria: "puertas" },
+            { imagen: "images/puerta_22.png", titulo: "Vinil Geom. c-7", categoria: "puertas" },
+            { imagen: "images/puerta_23.png", titulo: "Vinil Bambu 1", categoria: "puertas" },
+            { imagen: "images/puerta_24.png", titulo: "Vinil Geom. c-8", categoria: "puertas" },
+            { imagen: "images/puerta_25.png", titulo: "Vinil Bambu 2", categoria: "puertas" },
+            { imagen: "images/puerta_26.png", titulo: "Vinil Bambu 3", categoria: "puertas" },
+            { imagen: "images/puerta_27.png", titulo: "Vinil Ondas 3", categoria: "puertas" },
+            { imagen: "images/puerta_28.png", titulo: "Vinil Hojas d-3", categoria: "puertas" },
+            { imagen: "images/puerta_29.png", titulo: "Vinil Arbol 1", categoria: "puertas" },
+            { imagen: "images/puerta_30.png", titulo: "Vinil Geom. c-9", categoria: "puertas" },
+            { imagen: "images/puerta_31.png", titulo: "Vinil Geom. c-10", categoria: "puertas" },
+            { imagen: "images/puerta_32.png", titulo: "Vinil Hojas d-4", categoria: "puertas" },
+            { imagen: "images/puerta_33.png", titulo: "Vinil Floral r-8", categoria: "puertas" },
+            { imagen: "images/puerta_34.png", titulo: "Vinil Floral r-9", categoria: "puertas" },
+            { imagen: "images/puerta_35.png", titulo: "Vinil Pavo Real 1", categoria: "puertas" },
+            { imagen: "images/puerta_36.png", titulo: "Vinil Ramas v-2", categoria: "puertas" },
+            { imagen: "images/puerta_37.png", titulo: "Vinil Ramas v-3", categoria: "puertas" },
+            { imagen: "images/puerta_38.png", titulo: "Vinil Diente de Leon 1", categoria: "puertas" },
+            { imagen: "images/puerta_39.png", titulo: "Vinil Floral r-10", categoria: "puertas" },
+            { imagen: "images/puerta_40.png", titulo: "Vinil Floral r-11", categoria: "puertas" },
+            { imagen: "images/puerta_41.png", titulo: "Vinil Bambu 4", categoria: "puertas" },
+            { imagen: "images/puerta_42.png", titulo: "Vinil Hojas d-5", categoria: "puertas" },
+            { imagen: "images/puerta_43.png", titulo: "Vinil Floral r-12", categoria: "puertas" },
+            { imagen: "images/puerta_44.png", titulo: "Vinil Floral r-13", categoria: "puertas" },
+            { imagen: "images/puerta_45.png", titulo: "Vinil Floral r-14", categoria: "puertas" },
+            { imagen: "images/puerta_46.png", titulo: "Vinil Hojas d-6", categoria: "puertas" },
+            { imagen: "images/puerta_47.png", titulo: "Vinil Ramas v-4", categoria: "puertas" },
+            { imagen: "images/puerta_48.png", titulo: "Vinil Hojas d-7", categoria: "puertas" },
+            { imagen: "images/puerta_49.png", titulo: "Vinil Floral r-15", categoria: "puertas" },
+            { imagen: "images/puerta_50.png", titulo: "Vinil Hojas d-8", categoria: "puertas" },
+            { imagen: "images/puerta_51.png", titulo: "Vinil Hojas d-9", categoria: "puertas" },
+            { imagen: "images/puerta_52.png", titulo: "Vinil Floral r-16", categoria: "puertas" },
+            { imagen: "images/puerta_53.png", titulo: "Vinil Floral r-17", categoria: "puertas" },
+            { imagen: "images/puerta_54.png", titulo: "Vinil Floral r-18", categoria: "puertas" },
+            { imagen: "images/puerta_55.png", titulo: "Vinil Delfin", categoria: "puertas" },
+            { imagen: "images/puerta_56.png", titulo: "Vinil Ondas 4", categoria: "puertas" },
+            { imagen: "images/puerta_57.png", titulo: "Vinil Floral r-19", categoria: "puertas" },
+            { imagen: "images/puerta_58.png", titulo: "Vinil Hojas d-10", categoria: "puertas" },
+            { imagen: "images/puerta_59.png", titulo: "Vinil Floral r-20", categoria: "puertas" },
+            { imagen: "images/puerta_60.png", titulo: "Vinil Floral r-21", categoria: "puertas" },
+            { imagen: "images/puerta_61.png", titulo: "Vinil Geom. c-11", categoria: "puertas" },
+            { imagen: "images/puerta_62.png", titulo: "Vinil Geom. c-12", categoria: "puertas" },
+            { imagen: "images/puerta_63.png", titulo: "Vinil Geom. c-13", categoria: "puertas" },
+            { imagen: "images/puerta_64.png", titulo: "Vinil Geom. c-14", categoria: "puertas" },
+            { imagen: "images/puerta_65.png", titulo: "Vinil Geom. c-15", categoria: "puertas" },
+            { imagen: "images/puerta_66.png", titulo: "Vinil Romantico", categoria: "puertas" },
+            { imagen: "images/puerta_67.png", titulo: "Vinil Geom. c-16", categoria: "puertas" },
+            { imagen: "images/puerta_68.png", titulo: "Vinil Floral r-22", categoria: "puertas" },
+            { imagen: "images/puerta_69.png", titulo: "Vinil Floral r-23", categoria: "puertas" },
+            { imagen: "images/puerta_70.png", titulo: "Vinil Geom. c-17", categoria: "puertas" },
+            { imagen: "images/puerta_71.png", titulo: "Vinil Ramas v-5", categoria: "puertas" },
+            { imagen: "images/puerta_72.png", titulo: "Vinil Floral r-24", categoria: "puertas" },
+            { imagen: "images/puerta_73.png", titulo: "Vinil Floral r-25", categoria: "puertas" },
+            { imagen: "images/puerta_74.png", titulo: "Vinil Floral r-26", categoria: "puertas" },
+            { imagen: "images/puerta_75.png", titulo: "Vinil Floral r-27", categoria: "puertas" },
+            { imagen: "images/puerta_76.png", titulo: "Vinil Paisaje", categoria: "puertas" },
+            { imagen: "images/puerta_77.png", titulo: "Vinil Hojas d-11", categoria: "puertas" },
+            { imagen: "images/puerta_78.png", titulo: "Vinil Floral r-28", categoria: "puertas" },
+            { imagen: "images/puerta_79.png", titulo: "Vinil Pavo Real 2", categoria: "puertas" },
+            { imagen: "images/puerta_80.png", titulo: "Vinil Hojas d-12", categoria: "puertas" },
+            { imagen: "images/puerta_81.png", titulo: "Vinil Pavo Real 3", categoria: "puertas" },
+            { imagen: "images/puerta_82.png", titulo: "Vinil Diente de Leon 2", categoria: "puertas" },
+            { imagen: "images/puerta_83.png", titulo: "Vinil Diente de Leon 1", categoria: "puertas" },
+            { imagen: "images/puerta_84.png", titulo: "Vinil Ondas 5", categoria: "puertas" },
+            { imagen: "images/puerta_85.png", titulo: "Vinil Geom. c-18", categoria: "puertas" },
+            { imagen: "images/puerta_86.png", titulo: "Vinil Geom. c-19", categoria: "puertas" },
+            { imagen: "images/puerta_87.png", titulo: "Vinil Geom. c-20", categoria: "puertas" },
+            { imagen: "images/puerta_88.png", titulo: "Vinil Geom. c-21", categoria: "puertas" },
+            { imagen: "images/puerta_89.png", titulo: "Vinil Geom. c-22", categoria: "puertas" },
+            { imagen: "images/puerta_90.png", titulo: "Vinil Floral r-29", categoria: "puertas" },
+            { imagen: "images/puerta_91.png", titulo: "Vinil Geom. c-23", categoria: "puertas" },
+            { imagen: "images/puerta_92.png", titulo: "Vinil Geom. c-24", categoria: "puertas" },
+            { imagen: "images/puerta_93.png", titulo: "Vinil Geom. c-25", categoria: "puertas" },
+            { imagen: "images/puerta_94.png", titulo: "Vinil Hojas d-13", categoria: "puertas" },
+            { imagen: "images/puerta_95.png", titulo: "Vinil Geom. c-26", categoria: "puertas" },
+            { imagen: "images/puerta_96.png", titulo: "Vinil Geom. c-27", categoria: "puertas" },
+            { imagen: "images/puerta_97.png", titulo: "Vinil Geom. c-28", categoria: "puertas" },
+            { imagen: "images/puerta_98.png", titulo: "Vinil Geom. c-29", categoria: "puertas" },
+            { imagen: "images/puerta_99.png", titulo: "Vinil Geom. c-30", categoria: "puertas" },
+            { imagen: "images/puerta_100.png", titulo: "Vinil Geom. c-31", categoria: "puertas" },
+            { imagen: "images/puerta_101.png", titulo: "Vinil Geom. c-32", categoria: "puertas" },
+            { imagen: "images/puerta_102.png", titulo: "Vinil Arbol 2", categoria: "puertas" },
+            { imagen: "images/puerta_103.png", titulo: "Vinil Floral r-30", categoria: "puertas" },
+            { imagen: "images/puerta_104.png", titulo: "Vinil Ramas v-6", categoria: "puertas" },
+            { imagen: "images/puerta_105.png", titulo: "Vinil Floral r-31", categoria: "puertas" },
+            { imagen: "images/puerta_106.png", titulo: "Vinil Floral r-32", categoria: "puertas" },
+            
+            // 2. VENTANAS
+            { imagen: "images/ventana_1.png", titulo: "Vinil Ventana diseño 1", categoria: "ventanas" },
+            { imagen: "images/ventana_2.png", titulo: "Vinil Ventana diseño 2", categoria: "ventanas" },
+            { imagen: "images/ventana_3.png", titulo: "Vinil Ventana diseño 3", categoria: "ventanas" },
+            { imagen: "images/ventana_4.png", titulo: "Vinil Ventana diseño 4", categoria: "ventanas" },
+            { imagen: "images/ventana_5.png", titulo: "Vinil Ventana diseño 5", categoria: "ventanas" },
+            { imagen: "images/ventana_6.png", titulo: "Vinil Ventana diseño 6", categoria: "ventanas" },
+            { imagen: "images/ventana_7.png", titulo: "Vinil Ventana diseño 7", categoria: "ventanas" },
+            { imagen: "images/ventana_8.png", titulo: "Vinil Ventana diseño 8", categoria: "ventanas" },
+            { imagen: "images/ventana_9.png", titulo: "Vinil Ventana diseño 9", categoria: "ventanas" },
+            { imagen: "images/ventana_10.png", titulo: "Vinil Ventana diseño 10", categoria: "ventanas" },
+            { imagen: "images/ventana_11.png", titulo: "Vinil Ventana diseño 11", categoria: "ventanas" },
+            { imagen: "images/ventana_12.png", titulo: "Vinil Ventana diseño 12", categoria: "ventanas" },
+
+            // 3. OFICINAS
+            { imagen: "images/oficina_1.png", titulo: "Vinil lineal 1", categoria: "oficinas" },
+            { imagen: "images/oficina_2.png", titulo: "Vinil lineal 2", categoria: "oficinas" },
+            { imagen: "images/oficina_3.png", titulo: "Vinil diseño 1", categoria: "oficinas" },
+            { imagen: "images/oficina_4.png", titulo: "Vinil lineal 3", categoria: "oficinas" },
+            { imagen: "images/oficina_5.png", titulo: "Vinil lineal 4", categoria: "oficinas" },
+            { imagen: "images/oficina_6.png", titulo: "Vinil diseño 2", categoria: "oficinas" },
+            { imagen: "images/oficina_7.png", titulo: "Vinil diseño 3", categoria: "oficinas" },
+            { imagen: "images/oficina_8.png", titulo: "Vinil diseño 4", categoria: "oficinas" },
+
+            // 3. COCINAS
+            { imagen: "images/cocina_1.png", titulo: "Vinil diseño 1", categoria: "cocinas" },
+            { imagen: "images/cocina_2.png", titulo: "Vinil diseño 2", categoria: "cocinas" },
+            { imagen: "images/cocina_3.png", titulo: "Vinil diseño 3", categoria: "cocinas" },
+            { imagen: "images/cocina_4.png", titulo: "Vinil diseño 4", categoria: "cocinas" },
+            { imagen: "images/cocina_5.png", titulo: "Vinil diseño 5", categoria: "cocinas" },
+            { imagen: "images/cocina_6.png", titulo: "Vinil diseño 6", categoria: "cocinas" },
+            { imagen: "images/cocina_7.png", titulo: "Vinil diseño 7", categoria: "cocinas" },
+            { imagen: "images/cocina_8.png", titulo: "Vinil diseño 8", categoria: "cocinas" },
+            { imagen: "images/cocina_9.png", titulo: "Vinil diseño 9", categoria: "cocinas" },
+            { imagen: "images/cocina_10.png", titulo: "Vinil diseño 10", categoria: "cocinas" },
+            { imagen: "images/cocina_12.png", titulo: "Vinil diseño 11", categoria: "cocinas" },
+            { imagen: "images/cocina_13.png", titulo: "Vinil diseño 12", categoria: "cocinas" },
+            { imagen: "images/cocina_14.png", titulo: "Vinil diseño 13", categoria: "cocinas" },
+            { imagen: "images/cocina_15.png", titulo: "Vinil diseño 14", categoria: "cocinas" },
+
+            // 4. DUCHAS
+            { imagen: "images/ducha_1.png", titulo: "Vinil diseño 1", categoria: "duchas" },
+            { imagen: "images/ducha_2.png", titulo: "Vinil diseño 2", categoria: "duchas" },
+            { imagen: "images/ducha_3.png", titulo: "Vinil diseño 3", categoria: "duchas" },
+            { imagen: "images/ducha_4.png", titulo: "Vinil diseño 4", categoria: "duchas" },
+            { imagen: "images/ducha_5.png", titulo: "Vinil diseño 5", categoria: "duchas" },
+            { imagen: "images/ducha_6.png", titulo: "Vinil diseño 6", categoria: "duchas" },
+            { imagen: "images/ducha_7.png", titulo: "Vinil diseño 7", categoria: "duchas" },
+            { imagen: "images/ducha_8.png", titulo: "Vinil diseño 8", categoria: "duchas" },
+            { imagen: "images/ducha_9.png", titulo: "Vinil diseño 9", categoria: "duchas" },
+            { imagen: "images/ducha_10.png", titulo: "Vinil diseño 10", categoria: "duchas" },
+            { imagen: "images/ducha_11.png", titulo: "Vinil diseño 11", categoria: "duchas" },
+            { imagen: "images/ducha_12.png", titulo: "Vinil diseño 12", categoria: "duchas" },
+            { imagen: "images/ducha_13.png", titulo: "Vinil diseño 13", categoria: "duchas" },
+            { imagen: "images/ducha_14.png", titulo: "Vinil diseño 14", categoria: "duchas" },
+            { imagen: "images/ducha_15.png", titulo: "Vinil diseño 15", categoria: "duchas" },
+            { imagen: "images/ducha_16.png", titulo: "Vinil diseño 16", categoria: "duchas" },
+            { imagen: "images/ducha_17.png", titulo: "Vinil diseño 17", categoria: "duchas" },
+            { imagen: "images/ducha_18.png", titulo: "Vinil diseño 18", categoria: "duchas" },
+            { imagen: "images/ducha_19.png", titulo: "Vinil diseño 19", categoria: "duchas" },
+            { imagen: "images/ducha_20.png", titulo: "Vinil diseño 20", categoria: "duchas" },
+            { imagen: "images/ducha_21.png", titulo: "Vinil diseño 21", categoria: "duchas" },
+            { imagen: "images/ducha_22.png", titulo: "Vinil diseño 22", categoria: "duchas" },
+            { imagen: "images/ducha_23.png", titulo: "Vinil diseño 23", categoria: "duchas" },
+            { imagen: "images/ducha_24.png", titulo: "Vinil diseño 24", categoria: "duchas" },
+            { imagen: "images/ducha_25.png", titulo: "Vinil diseño 25", categoria: "duchas" },
+            { imagen: "images/ducha_26.png", titulo: "Vinil diseño 26", categoria: "duchas" },
+            { imagen: "images/ducha_27.png", titulo: "Vinil diseño 27", categoria: "duchas" },
+            { imagen: "images/ducha_28.png", titulo: "Vinil diseño 28", categoria: "duchas" },
+            { imagen: "images/ducha_29.png", titulo: "Vinil diseño 29", categoria: "duchas" },
+            { imagen: "images/ducha_30.png", titulo: "Vinil diseño 30", categoria: "duchas" },
+            { imagen: "images/ducha_31.png", titulo: "Vinil diseño 31", categoria: "duchas" },
+            { imagen: "images/ducha_32.png", titulo: "Vinil diseño 32", categoria: "duchas" },
+            { imagen: "images/ducha_33.png", titulo: "Vinil diseño 33", categoria: "duchas" },
+            { imagen: "images/ducha_34.png", titulo: "Vinil diseño 34", categoria: "duchas" },
+            { imagen: "images/ducha_35.png", titulo: "Vinil diseño 35", categoria: "duchas" },
+            { imagen: "images/ducha_36.png", titulo: "Vinil diseño 36", categoria: "duchas" },
+            { imagen: "images/ducha_37.png", titulo: "Vinil diseño 37", categoria: "duchas" },
+            { imagen: "images/ducha_38.png", titulo: "Vinil diseño 38", categoria: "duchas" },
+            { imagen: "images/ducha_39.png", titulo: "Vinil diseño 39", categoria: "duchas" },
+            { imagen: "images/ducha_40.png", titulo: "Vinil diseño 40", categoria: "duchas" },
+            { imagen: "images/ducha_41.png", titulo: "Vinil diseño 41", categoria: "duchas" },
+            { imagen: "images/ducha_42.png", titulo: "Vinil diseño 42", categoria: "duchas" },
+            { imagen: "images/ducha_43.png", titulo: "Vinil diseño 43", categoria: "duchas" },
+            { imagen: "images/ducha_44.png", titulo: "Vinil diseño 44", categoria: "duchas" },
+            { imagen: "images/ducha_45.png", titulo: "Vinil diseño 45", categoria: "duchas" },
+            { imagen: "images/ducha_46.png", titulo: "Vinil diseño 46", categoria: "duchas" },
+            { imagen: "images/ducha_47.png", titulo: "Vinil diseño 47", categoria: "duchas" },
+            { imagen: "images/ducha_48.png", titulo: "Vinil diseño 48", categoria: "duchas" },
+            { imagen: "images/ducha_49.png", titulo: "Vinil diseño 49", categoria: "duchas" },
+            { imagen: "images/ducha_50.png", titulo: "Vinil diseño 50", categoria: "duchas" },
+            { imagen: "images/ducha_51.png", titulo: "Vinil diseño 51", categoria: "duchas" },
+            { imagen: "images/ducha_52.png", titulo: "Vinil diseño 52", categoria: "duchas" },
+            { imagen: "images/ducha_53.png", titulo: "Vinil diseño 53", categoria: "duchas" },
+            { imagen: "images/ducha_54.png", titulo: "Vinil diseño 54", categoria: "duchas" },
+            { imagen: "images/ducha_55.png", titulo: "Vinil diseño 55", categoria: "duchas" },
+            { imagen: "images/ducha_56.png", titulo: "Vinil diseño 56", categoria: "duchas" },
+            { imagen: "images/ducha_57.png", titulo: "Vinil diseño 57", categoria: "duchas" },
+            { imagen: "images/ducha_58.png", titulo: "Vinil diseño 58", categoria: "duchas" },
+            { imagen: "images/ducha_59.png", titulo: "Vinil diseño 59", categoria: "duchas" },
+            { imagen: "images/ducha_60.png", titulo: "Vinil diseño 60", categoria: "duchas" },
+            { imagen: "images/ducha_61.png", titulo: "Vinil diseño 61", categoria: "duchas" },
+            { imagen: "images/ducha_62.png", titulo: "Vinil diseño 62", categoria: "duchas" },
+            { imagen: "images/ducha_63.png", titulo: "Vinil diseño 63", categoria: "duchas" },
+            { imagen: "images/ducha_64.png", titulo: "Vinil diseño 64", categoria: "duchas" },
+            { imagen: "images/ducha_65.png", titulo: "Vinil diseño 65", categoria: "duchas" },
+            { imagen: "images/ducha_66.png", titulo: "Vinil diseño 66", categoria: "duchas" },
+            { imagen: "images/ducha_67.png", titulo: "Vinil diseño 67", categoria: "duchas" },
+            { imagen: "images/ducha_68.png", titulo: "Vinil diseño 68", categoria: "duchas" },
+            { imagen: "images/ducha_69.png", titulo: "Vinil diseño 69", categoria: "duchas" },
+            { imagen: "images/ducha_70.png", titulo: "Vinil diseño 70", categoria: "duchas" },
+            { imagen: "images/ducha_71.png", titulo: "Vinil diseño 71", categoria: "duchas" },
+            { imagen: "images/ducha_72.png", titulo: "Vinil diseño 72", categoria: "duchas" },
+            { imagen: "images/ducha_73.png", titulo: "Vinil diseño 73", categoria: "duchas" },
+            { imagen: "images/ducha_74.png", titulo: "Vinil diseño 74", categoria: "duchas" },
+            { imagen: "images/ducha_75.png", titulo: "Vinil diseño 75", categoria: "duchas" },
+            { imagen: "images/ducha_76.png", titulo: "Vinil diseño 76", categoria: "duchas" },
+            { imagen: "images/ducha_77.png", titulo: "Vinil diseño 77", categoria: "duchas" },
+            { imagen: "images/ducha_78.png", titulo: "Vinil diseño 78", categoria: "duchas" },
+            { imagen: "images/ducha_79.png", titulo: "Vinil diseño 79", categoria: "duchas" },
+            { imagen: "images/ducha_80.png", titulo: "Vinil diseño 80", categoria: "duchas" },
+            { imagen: "images/ducha_81.png", titulo: "Vinil diseño 81", categoria: "duchas" },
+            { imagen: "images/ducha_82.png", titulo: "Vinil diseño 82", categoria: "duchas" },
+            { imagen: "images/ducha_83.png", titulo: "Vinil diseño 83", categoria: "duchas" },
+            { imagen: "images/ducha_84.png", titulo: "Vinil diseño 84", categoria: "duchas" },
+            { imagen: "images/ducha_85.png", titulo: "Vinil diseño 85", categoria: "duchas" },
+            { imagen: "images/ducha_86.png", titulo: "Vinil diseño 86", categoria: "duchas" },
+            { imagen: "images/ducha_87.png", titulo: "Vinil diseño 87", categoria: "duchas" },
+            { imagen: "images/ducha_88.png", titulo: "Vinil diseño 88", categoria: "duchas" },
+            { imagen: "images/ducha_89.png", titulo: "Vinil diseño 89", categoria: "duchas" },
+            { imagen: "images/ducha_90.png", titulo: "Vinil diseño 90", categoria: "duchas" },
+            { imagen: "images/ducha_91.png", titulo: "Vinil diseño 91", categoria: "duchas" },
+            { imagen: "images/ducha_92.png", titulo: "Vinil diseño 92", categoria: "duchas" },
+            { imagen: "images/ducha_93.png", titulo: "Vinil diseño 93", categoria: "duchas" },
+            { imagen: "images/ducha_94.png", titulo: "Vinil diseño 94", categoria: "duchas" },
+            { imagen: "images/ducha_95.png", titulo: "Vinil diseño 95", categoria: "duchas" },
+            { imagen: "images/ducha_96.png", titulo: "Vinil diseño 96", categoria: "duchas" },
+            { imagen: "images/ducha_97.png", titulo: "Vinil diseño 97", categoria: "duchas" },
+            { imagen: "images/ducha_98.png", titulo: "Vinil diseño 98", categoria: "duchas" },
+            { imagen: "images/ducha_99.png", titulo: "Vinil diseño 99", categoria: "duchas" },
+            { imagen: "images/ducha_100.png", titulo: "Vinil diseño 100", categoria: "duchas" },
+            { imagen: "images/ducha_101.png", titulo: "Vinil diseño 101", categoria: "duchas" },
+            { imagen: "images/ducha_102.png", titulo: "Vinil diseño 102", categoria: "duchas" },
+            { imagen: "images/ducha_103.png", titulo: "Vinil diseño 103", categoria: "duchas" },
+            { imagen: "images/ducha_104.png", titulo: "Vinil diseño 104", categoria: "duchas" },
+            { imagen: "images/ducha_105.png", titulo: "Vinil diseño 105", categoria: "duchas" },
+            { imagen: "images/ducha_106.png", titulo: "Vinil diseño 106", categoria: "duchas" },
+            { imagen: "images/ducha_107.png", titulo: "Vinil diseño 107", categoria: "duchas" },
+            { imagen: "images/ducha_108.png", titulo: "Vinil diseño 108", categoria: "duchas" },
+            { imagen: "images/ducha_109.png", titulo: "Vinil diseño 109", categoria: "duchas" },
+            { imagen: "images/ducha_110.png", titulo: "Vinil diseño 110", categoria: "duchas" },
+            { imagen: "images/ducha_111.png", titulo: "Vinil diseño 111", categoria: "duchas" },
+            { imagen: "images/ducha_112.png", titulo: "Vinil diseño 112", categoria: "duchas" },
+            { imagen: "images/ducha_113.png", titulo: "Vinil diseño 113", categoria: "duchas" },
+            { imagen: "images/ducha_114.png", titulo: "Vinil diseño 114", categoria: "duchas" },
+            { imagen: "images/ducha_115.png", titulo: "Vinil diseño 115", categoria: "duchas" },
+            { imagen: "images/ducha_116.png", titulo: "Vinil diseño 116", categoria: "duchas" },
+            { imagen: "images/ducha_117.png", titulo: "Vinil diseño 117", categoria: "duchas" },
+            { imagen: "images/ducha_118.png", titulo: "Vinil diseño 118", categoria: "duchas" },
+            { imagen: "images/ducha_119.png", titulo: "Vinil diseño 119", categoria: "duchas" },
+            { imagen: "images/ducha_120.png", titulo: "Vinil diseño 120", categoria: "duchas" },
+            { imagen: "images/ducha_121.png", titulo: "Vinil diseño 121", categoria: "duchas" },
+            { imagen: "images/ducha_122.png", titulo: "Vinil diseño 122", categoria: "duchas" },
+            { imagen: "images/ducha_123.png", titulo: "Vinil diseño 123", categoria: "duchas" },
+            { imagen: "images/ducha_124.png", titulo: "Vinil diseño 124", categoria: "duchas" },
+            { imagen: "images/ducha_125.png", titulo: "Vinil diseño 125", categoria: "duchas" },
+            { imagen: "images/ducha_126.png", titulo: "Vinil diseño 126", categoria: "duchas" },
+            { imagen: "images/ducha_127.png", titulo: "Vinil diseño 127", categoria: "duchas" },
+            { imagen: "images/ducha_128.png", titulo: "Vinil diseño 128", categoria: "duchas" },
+            { imagen: "images/ducha_129.png", titulo: "Vinil diseño 129", categoria: "duchas" },
+            { imagen: "images/ducha_130.png", titulo: "Vinil diseño 130", categoria: "duchas" },
+            { imagen: "images/ducha_131.png", titulo: "Vinil diseño 131", categoria: "duchas" },
+            { imagen: "images/ducha_132.png", titulo: "Vinil diseño 132", categoria: "duchas" },
+            { imagen: "images/ducha_133.png", titulo: "Vinil diseño 133", categoria: "duchas" },
+            { imagen: "images/ducha_134.png", titulo: "Vinil diseño 134", categoria: "duchas" },
+            { imagen: "images/ducha_135.png", titulo: "Vinil diseño 135", categoria: "duchas" },
+            { imagen: "images/ducha_136.png", titulo: "Vinil diseño 136", categoria: "duchas" },
+            { imagen: "images/ducha_137.png", titulo: "Vinil diseño 137", categoria: "duchas" },
+            { imagen: "images/ducha_138.png", titulo: "Vinil diseño 138", categoria: "duchas" },
+            { imagen: "images/ducha_139.png", titulo: "Vinil diseño 139", categoria: "duchas" },
+            { imagen: "images/ducha_140.png", titulo: "Vinil diseño 140", categoria: "duchas" },
+            { imagen: "images/ducha_141.png", titulo: "Vinil diseño 141", categoria: "duchas" },
+            { imagen: "images/ducha_142.png", titulo: "Vinil diseño 142", categoria: "duchas" },
+            { imagen: "images/ducha_143.png", titulo: "Vinil diseño 143", categoria: "duchas" },
+            { imagen: "images/ducha_144.png", titulo: "Vinil diseño 144", categoria: "duchas" },
+            { imagen: "images/ducha_145.png", titulo: "Vinil diseño 145", categoria: "duchas" },
+            { imagen: "images/ducha_146.png", titulo: "Vinil diseño 146", categoria: "duchas" },
+            
+            // 5. MAMPARAS
+            { imagen: "images/mampara_1.png", titulo: "Vinil Ramas v-1", categoria: "mamparas" },
+            { imagen: "images/mampara_2.png", titulo: "Vinil Geom. c-1", categoria: "mamparas" },
+            { imagen: "images/mampara_3.png", titulo: "Vinil Hojas d-1", categoria: "mamparas" },
+            { imagen: "images/mampara_4.png", titulo: "Vinil Hojas d-2", categoria: "mamparas" },
+            { imagen: "images/mampara_5.png", titulo: "Vinil Floral r-1", categoria: "mamparas" },
+            { imagen: "images/mampara_6.png", titulo: "Vinil Geom. c-2", categoria: "mamparas" },
+            { imagen: "images/mampara_7.png", titulo: "Vinil Ondas 1", categoria: "mamparas" },
+            { imagen: "images/mampara_8.png", titulo: "Vinil Ramas v-2", categoria: "mamparas" },
+            { imagen: "images/mampara_9.png", titulo: "Vinil Ondas 2", categoria: "mamparas" },
+            { imagen: "images/mampara_10.png", titulo: "Vinil Floral r-2", categoria: "mamparas" },
+            { imagen: "images/mampara_11.png", titulo: "Vinil Letras", categoria: "mamparas" },
+            { imagen: "images/mampara_12.png", titulo: "Vinil Hojas d-3", categoria: "mamparas" },
+            { imagen: "images/mampara_13.png", titulo: "Vinil Hojas d-4", categoria: "mamparas" },
+            { imagen: "images/mampara_14.png", titulo: "Vinil Floral r-3", categoria: "mamparas" },
+            { imagen: "images/mampara_15.png", titulo: "Vinil Floral r-4", categoria: "mamparas" },
+            { imagen: "images/mampara_16.png", titulo: "Vinil Geom. c-3", categoria: "mamparas" },
+            { imagen: "images/mampara_17.png", titulo: "Vinil Hojas d-5", categoria: "mamparas" },
+            { imagen: "images/mampara_18.png", titulo: "Vinil Floral r-5", categoria: "mamparas" },
+            { imagen: "images/mampara_19.png", titulo: "Vinil Floral r-6", categoria: "mamparas" },
+            { imagen: "images/mampara_20.png", titulo: "Vinil Floral r-7", categoria: "mamparas" },
+            { imagen: "images/mampara_21.png", titulo: "Vinil Floral r-8", categoria: "mamparas" },
+            { imagen: "images/mampara_22.png", titulo: "Vinil Floral r-9", categoria: "mamparas" },
+            { imagen: "images/mampara_23.png", titulo: "Vinil Geom. c-4", categoria: "mamparas" },
+            { imagen: "images/mampara_24.png", titulo: "Vinil Floral r-10", categoria: "mamparas" },
+            { imagen: "images/mampara_25.png", titulo: "Vinil Geom. c-4", categoria: "mamparas" },
+            { imagen: "images/mampara_26.png", titulo: "Vinil Geom. c-5", categoria: "mamparas" },
+            { imagen: "images/mampara_27.png", titulo: "Vinil Geom. c-6", categoria: "mamparas" },
+            { imagen: "images/mampara_28.png", titulo: "Vinil Geom. c-7", categoria: "mamparas" },
+            { imagen: "images/mampara_29.png", titulo: "Vinil Geom. c-8", categoria: "mamparas" },
+            { imagen: "images/mampara_30.png", titulo: "Vinil Hojas d-6", categoria: "mamparas" },
+            { imagen: "images/mampara_31.png", titulo: "Vinil Geom. c-9", categoria: "mamparas" },
+            { imagen: "images/mampara_32.png", titulo: "Vinil Diente de Leon 1", categoria: "mamparas" },
+            { imagen: "images/mampara_33.png", titulo: "Vinil Diente de Leon 2", categoria: "mamparas" },
+            { imagen: "images/mampara_34.png", titulo: "Vinil Arbol 1", categoria: "mamparas" },
+            { imagen: "images/mampara_35.png", titulo: "Vinil Hojas d-7", categoria: "mamparas" },
+            { imagen: "images/mampara_36.png", titulo: "Vinil Arbol 2", categoria: "mamparas" },
+            { imagen: "images/mampara_37.png", titulo: "Vinil Floral r-11", categoria: "mamparas" }
+        ];
+
+        // 2. FUNCIÓN PARA DIBUJAR LAS TARJETAS SEGÚN LA CATEGORÍA
+        const container = document.getElementById('catalogo-container');
+
+        function renderizar(categoriaSeleccionada) {
+            let html = '';
+            
+            // Filtramos el arreglo según lo que el usuario eligió
+            const productosFiltrados = categoriaSeleccionada === 'todos' 
+                ? productos 
+                : productos.filter(p => p.categoria === categoriaSeleccionada);
+            
+            // Si no hay productos en la categoría
+            if (productosFiltrados.length === 0) {
+                container.innerHTML = '<div class="col-span-full text-center text-gray-500 py-10">Próximamente agregaremos diseños aquí.</div>';
+                return;
+            }
+
+            // Creamos las tarjetas
+            productosFiltrados.forEach(producto => {
+                html += `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 group">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-50">
+                            <img
+                                src="${producto.imagen}"
+                                alt="${producto.titulo}"
+                                loading="lazy"
+                                class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                            />
+                        </div>
+                        <div class="p-5 text-center">
+                            <h3 class="text-lg font-semibold text-gray-900 group-hover:text-brand transition-colors">
+                                ${producto.titulo}
+                            </h3>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // 3. FUNCIÓN PARA MANEJAR LOS CLICS EN LOS BOTONES
+        function filtrar(categoria) {
+            // Actualizar colores de los botones
+            const botones = document.querySelectorAll('.filtro-btn');
+            botones.forEach(btn => {
+                btn.classList.remove('bg-brand', 'text-white');
+                btn.classList.add('border', 'border-brand', 'text-brand');
+            });
+
+            // Resaltar el botón clickeado
+            const btnActivo = document.getElementById('btn-' + categoria);
+            btnActivo.classList.remove('border', 'border-brand', 'text-brand');
+            btnActivo.classList.add('bg-brand', 'text-white');
+
+            // Mostrar imágenes
+            renderizar(categoria);
+        }
+
+        // Cargar todo al iniciar la página
+        filtrar('todos');
+    </script>
+</body>
+</html>
